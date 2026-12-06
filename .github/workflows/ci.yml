@@ -1,0 +1,73 @@
+# Tests and the static build on every push to main and every pull request.
+#
+# Nothing here needs a secret or the network beyond installing Python packages:
+# the JavaScript tests have no dependencies, the Python tests run on fixtures in
+# tests/, and build-web.mjs only copies and hashes web/.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js:
+    name: JavaScript tests and static build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # build-web.mjs uses import.meta.dirname, which needs Node 20.11 or later.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check
+        run: |
+          set -euo pipefail
+          for f in web/*.js; do node --check "$f"; done
+
+      - name: JavaScript tests
+        run: node --test tests/*.test.js
+
+      - name: Static build
+        run: |
+          set -euo pipefail
+          node scripts/build-web.mjs
+          test -s .vercel-build/index.html
+          test -s .vercel-build/stopwatch.html
+          test -s .vercel-build/build-info.json
+
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Same pins as the weekly refresh, plus scikit-learn (and scipy with it)
+      # for the context-evaluation tests.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "pandas>=3,<4" "pyarrow" "requests" -r engine/requirements-context.txt
+
+      - name: Python tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
