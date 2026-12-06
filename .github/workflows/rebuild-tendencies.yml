@@ -7,7 +7,8 @@
 # when the numbers actually moved.
 #
 # engine/refresh.py owns every decision about what to fetch and what to write.
-# This file supplies a clock, a key, and a commit.
+# This file supplies a clock, a key, a cache of finished weeks, a commit, and a
+# request to Vercel to deploy what was committed.
 
 name: rebuild-tendencies
 
@@ -63,9 +64,25 @@ jobs:
           python -m pip install --upgrade pip
           pip install "pandas>=3,<4" "pyarrow" "requests"
 
-      # data/ is gitignored, so this starts cold and refetches the window from
-      # CFBD every run. That is roughly 66 calls, about 286 a month against a
-      # free tier of 1000. refresh.py prints the count and the projection.
+      # data/ is gitignored, so without this the run starts cold and refetches
+      # the whole window from CFBD: roughly 66 calls, about 286 a month against
+      # a free tier of 1000. refresh.py only ever leaves finished CFBD weeks and
+      # finished NFL seasons in data/raw (the week in progress goes to a scratch
+      # directory, the live NFL season is deleted and refetched), so restoring
+      # it is safe and a warm run costs the calendar call plus the live week.
+      #
+      # A cache key is immutable, so each run saves under its own run id and
+      # restores the newest earlier one by prefix. GitHub evicts a cache nobody
+      # has read for 7 days; a miss just means a cold run, which still works.
+      # refresh.py prints the measured call count either way.
+      - name: Restore raw data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: tendency-raw-${{ github.run_id }}
+          restore-keys: |
+            tendency-raw-
+
       - name: Refresh tendency tables
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
@@ -90,6 +107,15 @@ jobs:
           echo "engine/refresh.py ${args[*]}"
           python engine/refresh.py "${args[@]}" 2>&1 | tee refresh.log
 
+      # Saved straight after the refresh rather than in a post-job hook, so a
+      # later failure (commit, deploy) does not throw away weeks already paid for.
+      - name: Save raw data cache
+        if: success() && hashFiles('data/raw/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: tendency-raw-${{ github.run_id }}
+
       - name: Write the run summary
         if: always()
         run: |
@@ -110,6 +136,7 @@ jobs:
       # change, so a dirty tree here means the rates themselves moved. git is the
       # whole test; nothing needs to be passed between steps.
       - name: Commit refreshed tables
+        id: commit
         if: github.event.inputs.dry_run != 'true'
         run: |
           set -euo pipefail
@@ -126,3 +153,28 @@ jobs:
             -m "$(grep -E '^(  (cfb|nfl) 20|CFBD API calls this run|RESULT)' refresh.log || true)"
           git push origin HEAD:main
           echo "Pushed $(git rev-parse --short HEAD) to main."
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push from this job does not by itself deploy the site (see
+      # docs/DEPLOYMENT.md), so ask Vercel for a production build of main
+      # through a Deploy Hook. The hook URL is the credential: it lives in the
+      # VERCEL_DEPLOY_HOOK_URL secret and is never echoed. Without the secret
+      # the step warns and passes, so the refresh itself is unaffected.
+      - name: Trigger Vercel deploy
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_DEPLOY_HOOK_URL:-}" ]; then
+            msg="VERCEL_DEPLOY_HOOK_URL is not set. Refreshed tables were pushed to main but no deploy was requested; the live site keeps the previous numbers until someone deploys."
+            echo "::warning title=Deploy skipped::$msg"
+            printf '\n> [!WARNING]\n> %s\n' "$msg" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            --max-time 30 --retry 2 --retry-delay 5 \
+            --request POST --output /dev/null \
+            "$VERCEL_DEPLOY_HOOK_URL"
+          echo "Vercel accepted the deploy request."
+          printf '\nVercel deploy requested for the refreshed tables.\n' >> "$GITHUB_STEP_SUMMARY"

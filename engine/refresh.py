@@ -54,8 +54,9 @@ to the point, means the cache only ever holds weeks that are done.
 
 CFBD budget
 -----------
-Free tier is 1000 calls a month (CFBD pricing checked 2026-09-05). The Action starts cold every run because
-`data/` is gitignored, so the worst run is the whole window from scratch:
+Free tier is 1000 calls a month (CFBD pricing checked 2026-09-05). `data/` is gitignored, and the Action
+restores `data/raw` from the Actions cache when it can. When that cache is missing the run starts cold, so the
+worst run is the whole window from scratch:
 
     1 calendar + 16 weeks per season in the window + 1 in-progress week
 
