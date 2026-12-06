@@ -3,7 +3,7 @@
 Run deployment commands from the root of the cloned repository. Confirm the Git remote and linked Vercel project before deploying. Contributors should deploy to their own Vercel project.
 
 - Project: `football-companion`
-- Team: `nates-projects-925609f4`
+- Team: the Vercel team that owns the project. Commands below use `<team-slug>`; substitute your own.
 - Production: https://fluentin.football
 - Vercel fallback: https://football-companion-rose.vercel.app
 - Companion at `/`; frozen v0 instrument at `/stopwatch`.
@@ -13,7 +13,7 @@ Run deployment commands from the root of the cloned repository. Confirm the Git 
 
 `fluentin.football` is assigned to the same Vercel project. Name.com hosts its DNS. On September 5, 2026, its default parking answer was replaced with Vercel's recommended apex A records `216.150.1.1` and `216.150.16.1`, TTL 300. Nameservers stay at Name.com. Vercel handles the HTTPS certificate; there is no need to buy a registrar SSL product.
 
-After DNS changes, check `vercel domains inspect fluentin.football --scope nates-projects-925609f4` and verify normal HTTPS before reporting the new address ready. A successful deployment alone does not prove the custom domain resolves.
+After DNS changes, check `vercel domains inspect fluentin.football --scope <team-slug>` and verify normal HTTPS before reporting the new address ready. A successful deployment alone does not prove the custom domain resolves.
 
 ## Git identity
 
@@ -30,7 +30,7 @@ Git settings affect future commits. Inspect the actual commit before deploying:
 ```sh
 git log -1 --format='%h %an <%ae>'
 node --check web/app.js
-vercel deploy --prod --yes --scope nates-projects-925609f4
+vercel deploy --prod --yes --scope <team-slug>
 ```
 
 Do not add the placeholder identity as a paid collaborator or rewrite published
@@ -41,8 +41,8 @@ history to fix this. See [Vercel's commit attribution guidance](https://vercel.c
 Use the deployment URL printed by the CLI:
 
 ```sh
-vercel inspect <deployment-url> --scope nates-projects-925609f4
-vercel inspect <deployment-url> --logs --scope nates-projects-925609f4
+vercel inspect <deployment-url> --scope <team-slug>
+vercel inspect <deployment-url> --logs --scope <team-slug>
 vercel curl /app.js --deployment <deployment-url>
 ```
 
@@ -57,8 +57,27 @@ account. The browser and shared local Vercel CLI already access the team using t
 connector's authorization.
 
 As checked on 2026-09-05, the Vercel project has no Git integration (`link: null`).
-A GitHub push, including the weekly tendency refresh, does not by itself deploy
-the site. Deploy explicitly after validating changes.
+A GitHub push does not by itself deploy the site. Deploy explicitly after
+validating changes.
+
+## Weekly refresh deploys
+
+`.github/workflows/rebuild-tendencies.yml` commits refreshed `web/tendency-*.json`
+to `main` and then asks Vercel for a production build by POSTing to a
+[Deploy Hook](https://vercel.com/docs/deploy-hooks). One-time setup:
+
+1. In the Vercel project, Settings, Git: connect this GitHub repository. Vercel
+   only offers Deploy Hooks on a project with a connected repository.
+2. Same page, Deploy Hooks: create a hook for branch `main`.
+3. In GitHub, Settings, Secrets and variables, Actions: save the hook URL as the
+   repository secret `VERCEL_DEPLOY_HOOK_URL`.
+
+Treat the hook URL as a credential: anyone holding it can trigger builds. Until
+the secret exists the workflow step prints a warning and passes, and the live
+site keeps the previous numbers until someone deploys by hand.
+
+Connecting the repository may also turn on Vercel's own deploy-on-push. If both
+fire, a refresh produces two builds of the same commit, which is harmless.
 
 ## Journal build fingerprints
 
