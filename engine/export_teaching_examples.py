@@ -88,10 +88,10 @@ def build(raw, charting, college):
     for game, play, lesson, topic, title, summary, explanation, flag in [
         ("2025_01_BAL_BUF", 3106, "screen-behind-the-line", "screen", "Catch it behind the line",
          "Josh Allen completed a screen to James Cook for 51 yards.",
-         "Cook caught the ball 3 yards behind the starting line, then gained 54 after the catch. FTN charted this as a screen. On a screen, look for blockers getting in front of the receiver. The data does not establish which block created the opening.", "is_screen_pass"),
+         "Cook caught the ball 3 yards behind the starting line, then gained 54 after the catch. FTN charted this as a screen. On a screen, look for blockers getting in front of the receiver—the box score won't tell you which block sprung him.", "is_screen_pass"),
         ("2025_01_ARI_NO", 1188, "fake-handoff-deep-pass", "play-action", "The handoff was a fake",
          "Kyler Murray completed a 45-yard pass to Marvin Harrison Jr.",
-         "FTN charted a fake handoff and motion before the snap. The throw traveled 39 yards and Harrison added 6 after the catch. Watch the quarterback and running back first; their fake is part of the play's design. The charting does not prove a defender fell for it.", "is_play_action"),
+         "FTN charted a fake handoff and motion before the snap. The throw traveled 39 yards and Harrison added 6 after the catch. Watch the quarterback and running back first; their fake is part of the play's design, though you need the replay to see whether a defender bit on it.", "is_play_action"),
     ]:
         row = _one(raw, game, play)
         e = _base(row, lesson, topic, title, summary, explanation)
@@ -104,7 +104,7 @@ def build(raw, charting, college):
         ("2025_01_ARI_NO", 327, "five-yards-first-down", "Five yards that leave options",
          "Arizona needed 10 yards on first down. A 5-yard completion left second-and-five, with two more downs before a fourth-down decision. The useful detail is how much work remains.", (1, 10, 5)),
         ("2025_04_TEN_HOU", 1178, "five-yards-third-down", "The same gain, a different result",
-         "Houston needed 8 yards on third down. A 5-yard completion left fourth-and-three. It gained ground but did not reach the marker. Compare it with the first-down example: the yards are identical; the consequence is different.", (3, 8, 5)),
+         "Houston needed 8 yards on third down. A 5-yard completion left fourth-and-three. Same 5-yard gain as the first-down play, completely different result: now it's fourth down.", (3, 8, 5)),
     ]:
         row = _one(raw, game, play)
         if tuple(row[["down", "ydstogo", "yards_gained"]]) != expected:

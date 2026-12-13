@@ -68,7 +68,7 @@
     }
     return { seen: seen, start: start, answer: answer, clear: clear,
       export: function () { refresh(); return JSON.stringify(Object.assign(copy(state), {
-        scope: 'Historical evidence interpretation; not video recognition or a measure of learning gains.',
+        scope: 'Practice reading real play stats—not a film quiz or a test score.',
         storageComplete: saved
       }), null, 2); },
       status: function () { return { saved: saved, full: state.attempts.length >= 200, attempts: state.attempts.length }; } };

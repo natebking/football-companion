@@ -13,7 +13,7 @@
       "id": "sixteen-yards-still-short", "game": "2025_02_WAS_GB", "play": 337, "topic": "screen",
       "title": "Sixteen yards, still short",
       "summary": "Jordan Love found Chris Brooks for 16 yards on third-and-19.",
-      "explanation": "Brooks caught the ball 5 yards behind the line and added 21 after the catch. It was a substantial run with the ball, but Green Bay still faced fourth-and-three. FTN did not chart a screen. A catch behind the line does not establish the design, and a large gain does not necessarily keep the drive alive.",
+      "explanation": "Brooks caught the ball 5 yards behind the line and added 21 after the catch. It was a big run after the catch, but Green Bay still faced fourth-and-three. FTN did not chart a screen—catching it behind the line doesn’t automatically mean it was a screen, and even a 16-yard gain can come up short on third-and-long.",
       "expected": {"down": 3, "ydstogo": 19, "yards_gained": 16, "air_yards": -5, "yards_after_catch": 21, "complete_pass": 1, "first_down": 0},
       "charted": {"is_screen_pass": false, "is_motion": true}
     },
@@ -45,7 +45,7 @@
       "id": "sack-with-five-rushers", "game": "2025_01_DAL_PHI", "play": 2332, "topic": "pressure",
       "title": "This time, an extra rusher",
       "summary": "Jalen Hurts was sacked for an 8-yard loss on second-and-10.",
-      "explanation": "FTN counted five pass rushers, including one blitzer. That supports describing a blitz on this play. The sack itself would not establish it. Follow the extra rusher and the protection on a replay; these counts do not establish which player, if any, missed an assignment.",
+      "explanation": "FTN counted five pass rushers, including one blitzer, so we know the defense sent extra pressure—something a sack alone can’t tell you. On replay, watch the extra rusher and the blockers to see how the pressure got home.",
       "expected": {"down": 2, "ydstogo": 10, "yards_gained": -8, "sack": 1},
       "charted": {"n_pass_rushers": 5, "n_blitzers": 1}
     }
@@ -62,7 +62,7 @@
       "id": "screen-or-short-pass", "workedExampleId": "screen-behind-the-line", "testExampleId": "sixteen-yards-still-short",
       "question": "Is that enough to call this a screen?",
       "evidence": "Brooks caught Love’s pass 5 yards behind the line, then gained 21 with the ball. The final gain was 16 yards.",
-      "choices": [{"id": "yes", "label": "Yes, because the catch was behind the line"}, {"id": "no", "label": "No, because screens do not gain that much"}, {"id": "unknown", "label": "The catch location alone does not establish it"}],
+      "choices": [{"id": "yes", "label": "Yes, because the catch was behind the line"}, {"id": "no", "label": "No, because screens do not gain that much"}, {"id": "unknown", "label": "Not by itself—you also need to see if blockers led the receiver"}],
       "answerId": "unknown", "explanation": "A short catch and a long run can happen on several designs. FTN did not chart this play as a screen. To recognize a screen on TV, also watch for blockers moving ahead of the receiver."
     },
     {
@@ -83,8 +83,8 @@
       "id": "rush-count-and-blame", "workedExampleId": "sack-with-four-rushers", "testExampleId": "sack-with-five-rushers",
       "question": "Which conclusion is supported?",
       "evidence": "Hurts was sacked for an 8-yard loss. FTN charted five pass rushers, including one blitzer.",
-      "choices": [{"id": "blitz", "label": "An extra rusher came; responsibility for the sack is not established"}, {"id": "tackle", "label": "An offensive tackle missed the extra rusher"}, {"id": "coverage", "label": "Every receiver was covered"}],
-      "answerId": "blitz", "explanation": "The rusher count supports calling it a blitz. It does not identify a missed assignment or establish the coverage. Those need a closer look at the protection and receivers."
+      "choices": [{"id": "blitz", "label": "The defense sent an extra rusher, though the stats don’t show who missed a block"}, {"id": "tackle", "label": "An offensive tackle missed the extra rusher"}, {"id": "coverage", "label": "Every receiver was covered"}],
+      "answerId": "blitz", "explanation": "Five rushers with a blitzer charted tells you it was a blitz, though the box score can’t tell you who missed a block or how receivers were covered. You need the replay for that."
     },
     {
       "id": "run-after-catch-no-gain", "workedExampleId": "long-throw-college", "testExampleId": "screen-no-gain",

@@ -43,7 +43,7 @@
       "offense": "BUF",
       "defense": "BAL",
       "summary": "Josh Allen completed a screen to James Cook for 51 yards.",
-      "explanation": "Cook caught the ball 3 yards behind the starting line, then gained 54 after the catch. FTN charted this as a screen. On a screen, look for blockers getting in front of the receiver. The data does not establish which block created the opening.",
+      "explanation": "Cook caught the ball 3 yards behind the starting line, then gained 54 after the catch. FTN charted this as a screen. On a screen, look for blockers getting in front of the receiver\u2014the box score won't tell you which block sprung him.",
       "facts": {
         "down": 3,
         "distance": 6,
@@ -79,7 +79,7 @@
       "offense": "ARI",
       "defense": "NO",
       "summary": "Kyler Murray completed a 45-yard pass to Marvin Harrison Jr.",
-      "explanation": "FTN charted a fake handoff and motion before the snap. The throw traveled 39 yards and Harrison added 6 after the catch. Watch the quarterback and running back first; their fake is part of the play's design. The charting does not prove a defender fell for it.",
+      "explanation": "FTN charted a fake handoff and motion before the snap. The throw traveled 39 yards and Harrison added 6 after the catch. Watch the quarterback and running back first; their fake is part of the play's design, though you need the replay to see whether a defender bit on it.",
       "facts": {
         "down": 2,
         "distance": 4,
@@ -142,7 +142,7 @@
       "offense": "HOU",
       "defense": "TEN",
       "summary": "Completed pass for 5 yards.",
-      "explanation": "Houston needed 8 yards on third down. A 5-yard completion left fourth-and-three. It gained ground but did not reach the marker. Compare it with the first-down example: the yards are identical; the consequence is different.",
+      "explanation": "Houston needed 8 yards on third down. A 5-yard completion left fourth-and-three. Same 5-yard gain as the first-down play, completely different result: now it's fourth down.",
       "facts": {
         "down": 3,
         "distance": 8,
@@ -232,7 +232,7 @@
       "offense": "GB",
       "defense": "WAS",
       "summary": "Jordan Love found Chris Brooks for 16 yards on third-and-19.",
-      "explanation": "Brooks caught the ball 5 yards behind the line and added 21 after the catch. It was a substantial run with the ball, but Green Bay still faced fourth-and-three. FTN did not chart a screen. A catch behind the line does not establish the design, and a large gain does not necessarily keep the drive alive.",
+      "explanation": "Brooks caught the ball 5 yards behind the line and added 21 after the catch. It was a big run after the catch, but Green Bay still faced fourth-and-three. FTN did not chart a screen\u2014catching it behind the line doesn\u2019t automatically mean it was a screen, and even a 16-yard gain can come up short on third-and-long.",
       "facts": {
         "down": 3,
         "distance": 19,
@@ -362,7 +362,7 @@
       "offense": "PHI",
       "defense": "DAL",
       "summary": "Jalen Hurts was sacked for an 8-yard loss on second-and-10.",
-      "explanation": "FTN counted five pass rushers, including one blitzer. That supports describing a blitz on this play. The sack itself would not establish it. Follow the extra rusher and the protection on a replay; these counts do not establish which player, if any, missed an assignment.",
+      "explanation": "FTN counted five pass rushers, including one blitzer, so we know the defense sent extra pressure\u2014something a sack alone can\u2019t tell you. On replay, watch the extra rusher and the blockers to see how the pressure got home.",
       "facts": {
         "down": 2,
         "distance": 10,
@@ -425,7 +425,7 @@
         },
         {
           "id": "unknown",
-          "label": "The catch location alone does not establish it"
+          "label": "Not by itself\u2014you also need to see if blockers led the receiver"
         }
       ],
       "answerId": "unknown",
@@ -486,7 +486,7 @@
       "choices": [
         {
           "id": "blitz",
-          "label": "An extra rusher came; responsibility for the sack is not established"
+          "label": "The defense sent an extra rusher, though the stats don\u2019t show who missed a block"
         },
         {
           "id": "tackle",
@@ -498,7 +498,7 @@
         }
       ],
       "answerId": "blitz",
-      "explanation": "The rusher count supports calling it a blitz. It does not identify a missed assignment or establish the coverage. Those need a closer look at the protection and receivers."
+      "explanation": "Five rushers with a blitzer charted tells you it was a blitz, though the box score can\u2019t tell you who missed a block or how receivers were covered. You need the replay for that."
     },
     {
       "id": "run-after-catch-no-gain",
@@ -524,5 +524,5 @@
       "explanation": "The 3 yards with the ball brought Samuel back to the starting line. After-catch yardage can look productive while the offense gains no ground. On a screen, compare the catch point and final spot."
     }
   ],
-  "contentHash": "ad0df7f64fe4848b237cdbb4e05184689129a84c648f8d6d1dc7b494311df5ce"
+  "contentHash": "d0f1cb05b059fba250f8b57ee78003aade206109c6697d17506a2ba82d435baf"
 }

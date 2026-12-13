@@ -95,7 +95,7 @@
         <div><dt>Before the snap</dt><dd>A player or decision worth following.</dd></div>
         <div><dt>After the play</dt><dd>What changed, and why it matters for the next down.</dd></div>
       </dl>
-      <p class="home-source">Built from play reports and historical data. Bring your own broadcast. Fluent in Football is a free web app for watching American football, not a podcast or a language course.</p>
+      <p class="home-source">Built from live play reports and historical stats. Bring your own broadcast.</p>
     </div>
     <div id="homeGamePicker" class="home-game-picker">
   <div id="gameBrowser" class="sheetInner game-browser">
@@ -212,7 +212,7 @@
     <section id="gamePatterns" class="game-patterns" aria-labelledby="patternsTitle" hidden>
       <h2 id="patternsTitle">Players and plays</h2>
       <div id="patternDetails"></div>
-      <p class="depth-caption">Counts from the reported plays. These describe this game; they do not predict the next play.</p>
+      <p class="depth-caption">Counts from this game’s play reports so far.</p>
     </section>
       </div>
       <section class="history-context" aria-labelledby="historyTitle">
@@ -247,15 +247,15 @@
     <p class="note"><b>Read the game</b> is the default. Choose <b>Beginner</b> in Settings for help with the rules. The app reads play reports, not your TV picture.</p>
     <p class="note">No game on? Open <b>Games → Finished games</b>, choose a date and search for a team. Replays use the current analysis and final reports; details and timing may differ from what was available live. Availability depends on ESPN’s play reports.</p>
     <details class="help-details"><summary>More about the features</summary>
-    <p class="note"><b>Past games</b> compares the offense and defense using the preceding season, where enough similar plays are available. The counts match down, distance, field position, score and clock bands. Different opponents, players and coaches mean they are context, not a forecast. The separate run/pass percentage uses down, distance and field position only. The app does not watch your TV picture or know how players are lined up.</p>
+    <p class="note"><b>Past games</b> compares the offense and defense using last season’s similar down, distance, field position, score, and clock situations—useful context, not a crystal ball. The app reads play reports, not your TV picture.</p>
     <p class="note"><b>Last play</b> explains what happened and what changed. Open <b>Game context</b> for the drive story, player involvement and historical comparisons. Updates can arrive late or be corrected.</p>
-    <p class="note">Use <b>See the idea</b> for a diagram and a question about what you noticed. Those answers are your observations, not a graded quiz. Diagrams explain the concept; they do not reconstruct the players’ actual paths.</p>
+    <p class="note">Use <b>See the idea</b> for a quick concept diagram and an optional check-in question.</p>
     <p class="note"><b>Explore past plays</b>, at the bottom of the page, uses named examples from past games, including NFL charting from FTN Data via nflverse. Historical examples are separate from the live game. Passing detail is shown only when its numbers agree with the play report.</p>
-    <p class="note">If the app gets ahead of your TV, use <b>TV delay</b> to hold cards, plays, and scores by 0–90 seconds. Adjust it as you watch. Prediction questions are optional in Settings; they do not measure your understanding of football.</p>
+    <p class="note">If the app gets ahead of your TV, use <b>TV delay</b> to hold cards, plays, and scores by 0–90 seconds. Adjust it as you watch. Optional run/pass prediction questions can be turned on in Settings.</p>
     <p class="note"><b>Match TV</b> under the field lets you choose which way the offense is attacking. The diagram keeps each team’s end consistent through possession changes in regulation and switches ends for the second and fourth quarters. Match it again after halftime or when a new overtime period starts. Use <b>Flip field</b> to change the view at any time.</p>
-    <p class="note"><b>Game journal</b> keeps the guidance you saw and the reports that arrived, including later corrections. Open a finished game for a review. Your journal stays in this browser on this website; use Download to keep a copy. It does not follow you between the old Vercel address and fluentin.football.</p>
+    <p class="note"><b>Game journal</b> keeps the guidance you saw and the reports that arrived, including later corrections. Open a finished game for a review. Your journal stays in this browser; use Download if you want to keep a copy.</p>
     <p class="note"><b>Was this useful?</b> saves feedback with the card in your journal. It stays in this browser and is included when you download the journal.</p>
-    <p class="note"><b>Explore plays</b> pairs worked examples with a different past play to try. Questions use recorded facts, not video. Your first answer in each attempt is saved separately in Practice history, where you can download or clear it. These answers do not change the live analysis.</p>
+    <p class="note"><b>Explore plays</b> pairs worked examples with a different past play to try. Practice answers are saved locally in Practice history, where you can download or clear them.</p>
     </details>
     <p class="note"><a href="data" target="_blank" rel="noopener">Data, sources and privacy ↗</a></p>
   </div>
@@ -278,9 +278,9 @@
     <label class="teaching-option" for="teachingLevel"><b>Teaching level</b><select id="teachingLevel"><option value="game">Read the game</option><option value="basics">Beginner</option></select><small>Read the game assumes you know the rules. Beginner explains them. Tap underlined terms in either mode.</small></label>
     <label class="hint-option"><span><b>Shorter hints</b><small>Leave out definitions. You can still tap a term to look it up.</small></span><input type="checkbox" id="shortHints"></label>
     <div class="grouphead">Your calls</div>
-    <label class="hint-option"><span><b>Offer prediction questions</b><small id="predictionNote">Optional calls at relevant moments. These do not measure football knowledge.</small></span><input type="checkbox" id="predictionQuestions"></label>
+    <label class="hint-option"><span><b>Offer prediction questions</b><small id="predictionNote">Optional run/pass and play calls during the game—just for fun.</small></span><input type="checkbox" id="predictionQuestions"></label>
     <p class="note" id="callSummary">No graded picks yet.</p>
-    <p class="note">These scores track your predictions, not your understanding of the terms below.</p>
+    <p class="note">Tracks your in-game picks separately from the terms below.</p>
     <div class="grouphead">Terms you have seen</div>
     <div class="ledger" id="ledgerView"></div>
     <p class="note" id="ledgerNote"></p>
