@@ -66,7 +66,7 @@
         '<button class="ghost" type="button" data-review-delete="' + esc(key) + '">Remove journal</button></div>' : '') +
       '<h2 class="review-section-title">What you were shown</h2>' +
       (!guidance.length ? '<p class="note">No watching prompts were saved for this game. The post-game review can explain the plays, but cannot recreate an earlier viewing session.</p>' :
-        '<p class="depth-caption">Newest first. Saved when rendered; this does not measure whether you read a prompt.</p>' +
+        '<p class="depth-caption">Newest first. Logged automatically as prompts appeared during the game.</p>' +
         guidance.map(function (g) { var l = g.lines || {}; return '<article class="journal-prompt"><span class="eyebrow">' + esc(time(g.shownAt || g.at)) +
           ' · ' + esc(l.situation || '') + '</span><p>' + rich(l.watch) + '</p>' + (l.tendency ? '<p class="note">' + esc(l.tendency) + '</p>' : '') +
           (g.visibility !== 'visible' ? '<span class="depth-caption">The app was in the background or a panel was open.</span>' : '') + '</article>'; }).join('')) +
@@ -148,11 +148,11 @@
       (!moments.length ? '<p class="note">These reports do not yet provide enough detail for a closer look.</p>' : '') +
       '<section class="review-audit"><h2>Check our analysis</h2>' + (!game ? '<p class="note">There is no saved journal for this game, so we cannot check what the app said while you watched.</p>' :
         '<p>' + comparison.summary.matched + ' saved play explanations matched to the finished report. ' + comparison.summary.changed + ' had changed facts. ' + comparison.summary.enriched + ' gained additional detail.</p>' +
-        '<p class="note">A changed fact may be a source correction or an explanation error. Matching the final feed is a consistency check, not independent proof.</p>' +
+        '<p class="note">Differences usually mean ESPN updated a stat later, or our live read missed something.</p>' +
         changed.slice(0, 8).map(function (p) { return '<details class="review-change"><summary>Updated play ' + esc(p.playId) + '</summary>' +
           p.changes.map(function (c) { return '<p>' + esc(c.field) + ': ' + esc(c.before) + ' → ' + esc(c.after) + '</p>'; }).join('') + '</details>'; }).join('') +
         '<p class="note">' + (comparison.summary.linked ? comparison.summary.linked + ' displayed probabilities were linked to later plays. Prediction scoring will wait until the live and historical sources classify plays consistently.' :
-          'No displayed probabilities could be safely linked for this game. We do not match predictions by the game clock.') + '</p>' +
+          'Live probabilities weren’t linked to final plays for this game.') + '</p>' +
         '<button class="depth-link" type="button" data-review-game="' + esc(review.key) + '">Read your saved guidance ↗</button>') + '</section>' +
       '<details class="review-source-list"><summary>Sources and coverage</summary><p class="note">Checked ' + esc(new Date(review.reviewedAt).toLocaleString()) + '. ' + rows.length + ' play reports.</p>' +
       (review.notes || []).map(function (n) { return '<p class="note">' + esc(n) + '</p>'; }).join('') +

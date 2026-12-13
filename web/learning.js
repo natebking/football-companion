@@ -22,7 +22,7 @@
       explanation: 'Motion gives the offense a new arrangement before the snap. A defender following the moving player can be a clue about coverage, but defenses can switch assignments or disguise their plan.',
       concepts: ['motion', 'receiver', 'snap', 'zone_coverage'],
       choices: [
-        { id: 'followed', label: 'One defender followed', response: 'That can suggest a defender is assigned to that player. Watch whether the defender stays with him after the snap; the movement alone does not settle the coverage.' },
+        { id: 'followed', label: 'One defender followed', response: 'That can suggest a defender is assigned to that player. Watch whether he stays with him after the snap—motion is a clue, not a guarantee of man coverage.' },
         { id: 'shifted', label: 'Several defenders shifted', response: 'The defense may be sharing or changing assignments as the offense moves. Follow one defender after the snap to see whether he follows a player or watches an area.' },
         { id: 'none', label: 'No one went in motion', response: 'Motion is optional. On a later play, watch for someone crossing behind the line before the ball is snapped.' },
         { id: 'unsure', label: 'Couldn’t tell', response: 'The camera often arrives after players have moved. Try watching one wide receiver before the next snap; there is no need to identify the whole defense.' }
@@ -35,7 +35,7 @@
       watch: 'Watch the quarterback’s hands when a runner passes close by. Who leaves with the ball?',
       shortWatch: 'Watch the exchange. Who leaves with the ball?',
       question: 'What did you see at the exchange?',
-      explanation: 'A handoff gives the ball to the runner. In play action, the quarterback sells a handoff before trying to pass. Keeping the ball alone does not prove there was a fake.',
+      explanation: 'A handoff gives the ball to the runner. In play action, the quarterback sells a handoff before throwing—just keeping the ball isn’t enough on its own to call it a fake.',
       concepts: ['quarterback', 'play_action', 'snap'],
       choices: [
         { id: 'handoff', label: 'Runner took the ball', response: 'That looks like a handoff. Next time, glance at the defenders nearby: which one moves toward the runner first?' },
@@ -54,12 +54,12 @@
       explanation: 'Deep defenders can help protect against long passes. Their starting positions show the space they could cover, but they may move into different jobs after the snap.',
       concepts: ['safety', 'snap', 'zone_coverage'],
       choices: [
-        { id: 'one', label: 'One defender deep', response: 'One player deep in the middle can help over the top. That shape alone does not tell us whether the other defenders are following players or covering areas.' },
+        { id: 'one', label: 'One defender deep', response: 'One player deep in the middle can help over the top, though that shape alone won’t tell you whether the rest of the defense is in man or zone.' },
         { id: 'two', label: 'Two defenders deep', response: 'Two deep players can share the width of the field. Watch whether both stay back; one may move down as the play starts.' },
         { id: 'moved', label: 'They changed positions', response: 'That change is useful to notice. Defenses can show one arrangement before the snap and play another afterward.' },
         { id: 'unsure', label: 'Couldn’t tell', response: 'The deepest defenders are often outside the TV picture. Wait for a wider shot rather than guessing how many are back there.' }
       ],
-      diagramLabel: 'Illustration with two defenders behind the other players, each in a shaded deep area. These starting positions do not identify the coverage.',
+      diagramLabel: 'Illustration with two defenders behind the other players, each in a shaded deep area. Starting alignment is only a pre-snap clue.',
       diagramCaption: 'Example only. Two players start deep; their jobs after the snap may differ.'
     },
     {
@@ -83,11 +83,11 @@
       watch: 'If a short pass goes near the line, look for blockers moving ahead of the receiver.',
       shortWatch: 'On a short pass, look for blockers ahead of the receiver.',
       question: 'What happened around the short pass?',
-      explanation: 'A screen sets up a short pass with blockers leading the receiver. A short throw by itself is not enough to identify a screen; watch where the blockers go.',
+      explanation: 'A screen pairs a short pass with blockers leading the receiver. A short throw can just be a checkdown, so look for linemen pulling out in front.',
       concepts: ['receiver', 'offensive_line', 'line_of_scrimmage'],
       choices: [
         { id: 'blockers', label: 'Blockers moved ahead', response: 'That may be a screen developing. Follow the first blocker and the defender he approaches; the useful detail is how space opens for the receiver.' },
-        { id: 'none', label: 'No blockers ahead', response: 'It may simply have been a short pass, or the blockers may have been out of view. The distance of the throw alone does not identify the design.' },
+        { id: 'none', label: 'No blockers ahead', response: 'It may simply have been a quick checkdown, or the blockers may have been out of view—a short throw on its own doesn’t mean it was a screen.' },
         { id: 'other', label: 'There wasn’t a short pass', response: 'Save this for a play with a throw near the line. The clue is the blockers moving out to lead the receiver.' },
         { id: 'unsure', label: 'Couldn’t tell', response: 'Try looking away from the ball just after the catch. The players in front of the receiver can be easier to spot then.' }
       ],
@@ -99,11 +99,11 @@
       watch: 'On a pass play, watch the blockers around the quarterback. Where does that space start to close?',
       shortWatch: 'On a pass play, watch where the pocket closes.',
       question: 'Where did pressure seem to come from?',
-      explanation: 'The pocket is the space the blockers try to hold around the quarterback. Pressure can come around an edge or through the middle. A sack alone does not tell us who missed an assignment.',
+      explanation: 'The pocket is the space the blockers try to hold around the quarterback. Pressure can come around an edge or through the middle, though a sack by itself won’t show who missed a block.',
       concepts: ['pocket', 'offensive_line', 'quarterback'],
       choices: [
         { id: 'edge', label: 'Around an outside edge', response: 'An edge rusher is working around the outside of the protection. Watch whether the quarterback can step forward; there may still be room inside.' },
-        { id: 'middle', label: 'Through the middle', response: 'Pressure inside can close the space directly in front of the quarterback. It can come from a defender winning a block or arriving through a gap; the result alone does not tell us which.' },
+        { id: 'middle', label: 'Through the middle', response: 'Pressure inside collapses the space right in front of the quarterback—either a defender won his matchup or came through an open gap.' },
         { id: 'room', label: 'The quarterback had room', response: 'The protection held visible space long enough for you to notice. Now compare that with how quickly the quarterback releases the ball.' },
         { id: 'unsure', label: 'Couldn’t tell', response: 'Start with the blocker at either end of the line. Watch that matchup for a moment instead of trying to follow every defender.' }
       ],
