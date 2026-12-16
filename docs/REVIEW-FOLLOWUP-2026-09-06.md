@@ -49,7 +49,7 @@ Browser verification uses isolated sessions and controlled ESPN fixtures, not th
 
 ## Deployment
 
-App commit `15e5b37` is pushed to main. Final preview `dpl_2QfGw4M45KhG2QTAXz51avzzqudU` and production `dpl_Erp1vcr2QUyTJo4nDhgebCXJ6c2m` are READY. The production URL is `https://football-companion-e629vsu8c-nates-projects-925609f4.vercel.app`, with fluentin.football and the rose alias attached.
+App commit `15e5b37` is pushed to main. Final preview `dpl_2QfGw4M45KhG2QTAXz51avzzqudU` and production `dpl_Erp1vcr2QUyTJo4nDhgebCXJ6c2m` are READY. The production URL is `https://football-companion-e629vsu8c-<team-slug>.vercel.app`, with fluentin.football and the rose alias attached.
 
 Local, final preview and public manifest match build `466bec1f0c4fc6f5bde130ed5a5f32868642063eb91afb71961387f95478ea53`. The actual public index, app, stylesheet, theme, depth UI and data page separately match their SHA-256 manifest entries. No QA assets appear in the clean build. The earlier preview was superseded before promotion to include the keyboard-focus fix.
 
